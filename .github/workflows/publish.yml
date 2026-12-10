@@ -1,5 +1,5 @@
 # Publishes one SDK when a tag is pushed: npm-sdk-v0.1.0, npm-react-native-v0.1.0, pypi-v0.1.0.
-# Secrets needed: NPM_TOKEN, PYPI_TOKEN. Swift packages need only a plain tag such as 0.1.0.
+# PyPI uses trusted publishing (no token); npm needs the NPM_TOKEN secret. Swift packages need only a plain tag such as 0.1.0.
 name: publish
 on:
   push:
@@ -22,10 +22,13 @@ jobs:
   pypi:
     if: startsWith(github.ref_name, 'pypi-')
     runs-on: ubuntu-latest
+    environment: pypi
+    permissions: { contents: read, id-token: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python -m pip install build twine && python -m build && python -m twine upload dist/*
+      - run: python -m pip install build && python -m build
         working-directory: python
-        env: { TWINE_USERNAME: __token__, TWINE_PASSWORD: "${{ secrets.PYPI_TOKEN }}" }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { packages-dir: python/dist }
