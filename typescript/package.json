@@ -1,0 +1,32 @@
+{
+  "name": "@bellroo/sdk",
+  "version": "0.1.0",
+  "description": "The Bellroo API client for Cloudflare Workers, Node 18 and later, and browsers. No dependencies.",
+  "license": "MIT",
+  "author": "Bellroo",
+  "homepage": "https://bellroo.com",
+  "repository": {"type": "git", "url": "git+https://github.com/oneroo-dev/bellroo-sdks.git"},
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["bellroo", "support", "helpdesk", "api"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
