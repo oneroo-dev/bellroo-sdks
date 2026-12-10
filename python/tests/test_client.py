@@ -77,7 +77,7 @@ class CallTest(unittest.TestCase):
         self.assertEqual(client.delete_agents_by_id_sessions("x"), {})
 
     def test_has_one_method_for_each_operation_id_in_openapi(self):
-        repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+        repo_root = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
         openapi_path = os.path.join(repo_root, "docs", "api", "openapi.json")
         with open(openapi_path, "r", encoding="utf-8") as handle:
             openapi_document = json.load(handle)

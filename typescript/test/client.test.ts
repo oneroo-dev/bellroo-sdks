@@ -66,7 +66,7 @@ describe('a call', () => {
   });
 
   it('has one method for each operation id in openapi.json', () => {
-    const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+    const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
     const openapiDocument = JSON.parse(readFileSync(path.join(repositoryRoot, 'docs/api/openapi.json'), 'utf8')) as {
       paths: Record<string, Record<string, { operationId: string; tags?: string[] }>>;
     };

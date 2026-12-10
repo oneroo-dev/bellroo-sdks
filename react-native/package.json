@@ -23,6 +23,7 @@
   "keywords": ["bellroo", "support", "messenger", "react-native"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "typecheck:core": "tsc -p tsconfig.core.json --noEmit",
     "prepack": "npm run build"
@@ -32,6 +33,7 @@
     "react-native": ">=0.72"
   },
   "devDependencies": {
+    "vitest": "^3.2.4",
     "@types/react": "^18.3.0",
     "react": "^18.3.1",
     "react-native": "^0.76.0",

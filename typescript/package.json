@@ -23,10 +23,12 @@
   "keywords": ["bellroo", "support", "helpdesk", "api"],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "prepack": "npm run build"
   },
   "devDependencies": {
+    "vitest": "^3.2.4",
     "typescript": "^5.9.3"
   }
 }
