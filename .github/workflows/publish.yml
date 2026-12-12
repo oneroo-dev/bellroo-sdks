@@ -4,9 +4,16 @@ name: publish
 on:
   push:
     tags: ["npm-sdk-v*", "npm-react-native-v*", "pypi-v*"]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to publish"
+        required: true
+        type: choice
+        options: [pypi, npm-sdk, npm-react-native]
 jobs:
   npm:
-    if: startsWith(github.ref_name, 'npm-')
+    if: startsWith(github.ref_name, 'npm-') || startsWith(inputs.target, 'npm-')
     runs-on: ubuntu-latest
     permissions: { contents: read, id-token: write }
     steps:
@@ -15,12 +22,12 @@ jobs:
         with: { node-version: 20, registry-url: "https://registry.npmjs.org" }
       - name: Pick folder
         run: |
-          if [[ "$GITHUB_REF_NAME" == npm-sdk-* ]]; then echo "DIR=typescript" >> $GITHUB_ENV; else echo "DIR=react-native" >> $GITHUB_ENV; fi
+          NAME="${{ inputs.target || github.ref_name }}"; if [[ "$NAME" == npm-sdk* ]]; then echo "DIR=typescript" >> $GITHUB_ENV; else echo "DIR=react-native" >> $GITHUB_ENV; fi
       - run: npm install && npm run build && npm publish --access public --provenance
         working-directory: ${{ env.DIR }}
         env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
   pypi:
-    if: startsWith(github.ref_name, 'pypi-')
+    if: startsWith(github.ref_name, 'pypi-') || inputs.target == 'pypi'
     runs-on: ubuntu-latest
     environment: pypi
     permissions: { contents: read, id-token: write }
