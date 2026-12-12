@@ -2,7 +2,7 @@
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
-    `maven-publish`
+    id("com.vanniktech.maven.publish")
 }
 
 android {
@@ -32,10 +32,6 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
-
-    publishing {
-        singleVariant("release") { withSourcesJar() }
-    }
 }
 
 dependencies {
@@ -52,33 +48,36 @@ dependencies {
     testImplementation("org.json:json:20240303")
 }
 
-afterEvaluate {
-    publishing {
-        publications {
-            register<MavenPublication>("release") {
-                from(components["release"])
-                groupId = "com.bellroo"
-                artifactId = "messenger"
-                version = "0.1.0"
-                pom {
-                    name.set("Bellroo Messenger")
-                    description.set("The Bellroo Messenger and help centre for Android apps.")
-                    url.set("https://bellroo.com")
-                    licenses {
-                        license {
-                            name.set("MIT")
-                        }
-                    }
-                    developers {
-                        developer {
-                            name.set("Bellroo")
-                        }
-                    }
-                    scm {
-                        url.set("https://bellroo.com")
-                    }
-                }
+mavenPublishing {
+    publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
+    signAllPublications()
+    coordinates("com.bellroo", "messenger", "0.1.0")
+    pom {
+        name.set("Bellroo Messenger")
+        description.set("The Bellroo Messenger and help centre for Android apps.")
+        url.set("https://bellroo.com")
+        licenses {
+            license {
+                name.set("MIT")
+                url.set("https://opensource.org/licenses/MIT")
+                distribution.set("repo")
             }
         }
+        developers {
+            developer {
+                id.set("bellroo")
+                name.set("Bellroo")
+                url.set("https://bellroo.com")
+            }
+        }
+        scm {
+            url.set("https://github.com/oneroo-dev/bellroo-sdks")
+            connection.set("scm:git:git://github.com/oneroo-dev/bellroo-sdks.git")
+            developerConnection.set("scm:git:ssh://git@github.com/oneroo-dev/bellroo-sdks.git")
+        }
     }
+}
+
+extensions.configure<org.gradle.plugins.signing.SigningExtension> {
+    useGpgCmd()
 }

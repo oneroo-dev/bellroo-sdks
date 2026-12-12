@@ -5,3 +5,4 @@ __pycache__/
 build/
 .gradle/
 .build/
+android/local.properties
